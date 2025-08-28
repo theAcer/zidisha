@@ -1,9 +1,9 @@
-version: '3.8'
-
 services:
   frontend:
     build:
       context: ./frontend
+      target: dev
+
     ports:
       - "3000:3000"
     environment:
@@ -12,8 +12,6 @@ services:
       - api
     volumes:
       - ./frontend:/app
-      - /app/node_modules
-      - /app/.next
     command: npm run dev
     profiles: ["dev"]
 
